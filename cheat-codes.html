@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Cheat Codes</title>
+<style>
+  :root{
+    --bg:#101216; --panel:#1a1d24; --panel2:#22262f; --ink:#f2f3f5; --mut:#9aa3b2;
+    --line:#2c313c; --acc:#ffb300; --acc2:#37d67a; --red:#ff5a5a;
+    --tri:#37d67a; --cir:#ff5a5a; --cro:#5aa9ff; --squ:#ff7ad9;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#eef0f3; --panel:#ffffff; --panel2:#f4f5f7; --ink:#16181d; --mut:#5c6470;
+      --line:#d8dce2; --acc:#b97d00; --acc2:#0d8a45; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:13px/1.3 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  /* fixed top bar: switcher + search, always reachable mid-game */
+  header{position:sticky;top:0;z-index:10;background:var(--bg);
+    padding:5px 6px;border-bottom:1px solid var(--line)}
+  .tabs{display:flex;gap:6px}
+  .tabs button{flex:1;min-height:32px;border:1px solid var(--line);border-radius:9px;
+    background:var(--panel);color:var(--mut);font:700 14px/1 inherit;cursor:pointer}
+  .tabs button.on{background:var(--acc);border-color:var(--acc);color:#141414}
+  .tabs button small{font-size:10.5px;font-weight:600;opacity:.85}
+  #q{width:100%;margin-top:5px;min-height:31px;border:1px solid var(--line);border-radius:9px;
+    background:var(--panel);color:var(--ink);padding:6px 10px;font-size:14px;outline:none}
+  #q:focus{border-color:var(--acc)}
+  main{padding:4px 6px 8px;max-width:1200px;margin:0 auto}
+  .how{color:var(--mut);font-size:10.5px;margin:1px 2px 3px}
+  .how b{color:var(--ink)}
+  h2{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);
+    margin:4px 2px 2px;font-weight:800}
+  h2:first-of-type{margin-top:2px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .c{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:2px 6px 3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .c:active{background:var(--panel2)}
+  .n{font-weight:700;font-size:11.5px;line-height:1.18;display:flex;justify-content:space-between;gap:4px;align-items:baseline}
+  .n .tag{color:var(--mut);font-weight:600;font-size:10px}
+  .code{font-size:11px;font-weight:600;line-height:1.35}
+  .ph{color:var(--mut);font-size:9px;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .t{color:var(--tri)} .o{color:var(--cir)} .x{color:var(--cro)} .s{color:var(--squ)}
+  .hide{display:none!important}
+  .none{color:var(--mut);text-align:center;padding:18px 0;font-size:13px}
+  .warn{margin-top:7px;background:var(--panel);border:1px solid var(--line);
+    border-radius:8px;padding:5px 8px;font-size:10.5px;color:var(--mut)}
+  .warn b{color:var(--red)}
+  /* FC 26 */
+  .big{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:12px;text-align:center;margin-top:4px}
+  .big .no{font-size:22px;font-weight:900;letter-spacing:.02em}
+  .big p{margin:5px 0 0;color:var(--mut);font-size:12.5px}
+  .trick{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+  .trick .n{font-size:12.5px}
+  .trick p{margin:2px 0 0;color:var(--mut);font-size:11.5px;line-height:1.4}
+  #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--acc);color:#141414;font-weight:700;font-size:12px;
+    padding:8px 14px;border-radius:99px;opacity:0;pointer-events:none;transition:.18s;z-index:20}
+  #toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header>
+  <div class="tabs" role="tablist">
+    <button id="tab-gta" class="on" role="tab" aria-selected="true">GTA V <small>PS4 · 36 cheats</small></button>
+    <button id="tab-fc" role="tab" aria-selected="false">FC 26 <small>PS4 · no cheats</small></button>
+  </div>
+  <input id="q" type="search" placeholder="Search… e.g. invincible, heli, wanted" autocomplete="off" aria-label="Search cheats">
+</header>
+
+<main>
+  <!-- ============ GTA V ============ -->
+  <section id="page-gta">
+    <p class="how"><b>Story Mode only</b> · Left / Right / Down = D-pad · ☎ = dial 1-999- + no. · tap card = copy</p>
+    <div id="gta-list"></div>
+    <p class="none hide" id="gta-none">No cheat matches that. Try “wanted”, “spawn”, “jump”…</p>
+    <div class="warn"><b>Heads up:</b> cheats turn off trophies until you reload a save. There is <b>no money cheat</b>, no tank/jet spawn, no never-wanted in GTA V — those were San Andreas. Anyone selling one is lying.</div>
+  </section>
+
+  <!-- ============ FC 26 ============ -->
+  <section id="page-fc" class="hide">
+    <div class="big">
+      <div class="no">No cheat codes. At all.</div>
+      <p>EA put zero button combos or codes in FC 26 on PS4 — checked Dec 15, 2026. Anything online promising coins, packs or “generators” is a scam or a ban risk.</p>
+    </div>
+    <h2>Closest legal tricks (offline)</h2>
+    <div class="grid" id="fc-list" style="grid-template-columns:1fr">
+      <div class="trick" data-k="sliders difficulty easy cpu speed shooting passing goalkeeper"><div class="n">Gameplay sliders — your real cheat menu</div><p>Settings → Game Settings → User / CPU sliders. Drop CPU sprint speed, shot error up, GK ability down; raise yours. Offline modes only, works in Career &amp; Kick-Off.</p></div>
+      <div class="trick" data-k="edit players ratings attributes customise teams 99"><div class="n">Edit any player to 99</div><p>Customise → Edit Teams → Edit Player. Boost ratings, weak foot, skill moves for offline squads. Doesn't carry into Ultimate Team.</p></div>
+      <div class="trick" data-k="career mode money budget transfer financial takeover rich"><div class="n">Career Mode money</div><p>No code, but start Career with a rich club, sell deadwood early, and use free agents + loan-to-buy. Check the in-game Catalogue/unlockables for a Financial Takeover if your level has it.</p></div>
+      <div class="trick" data-k="difficulty beginner amateur semi pro legendary ultimate"><div class="n">Difficulty + Authentic preset</div><p>Offline preset (Authentic) plays slower and fairer than the online Competitive one. Pair it with sliders and Amateur/Semi-Pro while learning.</p></div>
+      <div class="trick" data-k="tactics code share import formation custom tactics"><div class="n">Tactics codes (not cheats)</div><p>FC 26 lets you import other players' tactics with a share code in the Tactics menu — a good formation code is worth more than any fake cheat.</p></div>
+      <div class="trick" data-k="skill moves simplified accessibility player lock settings"><div class="n">Simplified Skill Moves</div><p>Accessibility setting: flick the right stick for skill moves by star rating instead of memorizing combos. Player Lock toggle helps defending too.</p></div>
+    </div>
+    <p class="none hide" id="fc-none">Nothing matches that search.</p>
+    <div class="warn"><b>Don't:</b> coin sellers, pack generators, “undetected” cheat software — EA bans accounts for them and the coin sites just take your login. On PS4 there is no safe version of any of it.</div>
+  </section>
+</main>
+<div id="toast">Copied</div>
+
+<script>
+var GTA = [
+ ["Player", [
+  ["Invincibility","5 min","Right ✕ Right Left Right R1 Right Left ✕ △","1-999-724-654-5537","god invincible immortal"],
+  ["Max health + armor","","○ L1 △ R2 ✕ □ ○ Right □ L1 L1 L1","1-999-887-853","heal full"],
+  ["All weapons + ammo","","△ R2 Left L1 ✕ Right △ Down □ L1 L1 L1","1-999-866-587","guns"],
+  ["Raise wanted"," +1★","R1 R1 ○ R2 Left Right Left Right Left Right","1-999-384-48483","stars police"],
+  ["Lower wanted"," −1★","R1 R1 ○ R2 Right Left Right Left Right Left","1-999-529-93787","stars police remove"],
+  ["Recharge special","","✕ ✕ □ R1 L1 ✕ Right Left ✕","1-999-769-3787","ability"],
+  ["Fast run","","△ Left Right Right L2 L1 □","1-999-228-2463","sprint speed"],
+  ["Fast swim","","Left Left L1 Right Right R2 Left L2 Right","1-999-468-44557","water"],
+  ["Parachute","","Left Right L1 L2 R1 R2 R2 Left Left Right L1","1-999-759-3483","fall"],
+  ["Super jump","","Left Left △ △ Right Right Left Right □ R1 R2","1-999-467-8648","high"],
+  ["Skyfall","","L1 L2 R1 R2 Left Right Left Right L1 L2 R1 R2 Left Right Left Right","1-999-759-3255","fall sky teleport"],
+  ["Drunk mode","","△ Right Right Left Right □ ○ Left","1-999-547-867","drunk"]
+ ]],
+ ["World", [
+  ["Slow motion","","△ Left Right Right □ R2 R1","1-999-756-966","slowmo time"],
+  ["Slow-mo aim","","□ L2 R1 △ Left □ L2 Right ✕","1-999-332-3393","aiming"],
+  ["Moon gravity","","Left Left L1 R1 L1 Right Left L1 Left","1-999-356-2837","float low"],
+  ["Slippery cars","","△ R1 R1 Left R1 L1 R2 L1","1-999-766-9329","drift slide"],
+  ["Change weather","","R2 ✕ L1 L1 L2 L2 L2 □","1-999-625-348-7246","rain sun snow"]
+ ]],
+ ["Weapons", [
+  ["Explosive melee","","Right Left ✕ △ R1 ○ ○ ○ L2","1-999-468-42637","punch boom"],
+  ["Explosive bullets","","Right □ ✕ Left R1 R2 Left Right Right L1 L1 L1","1-999-444-439","bang ammo"],
+  ["Flaming bullets","","L1 R1 □ R1 Left R2 R1 Left □ Right L1 L1","1-999-462-363-4279","fire incendiary"]
+ ]],
+ ["Spawn vehicle — needs open space", [
+  ["BMX","bike","Left Left Right Right Left Right □ ○ △ R1 R2","1-999-226-348","bicycle spawn"],
+  ["Buzzard","heli","○ ○ L1 ○ ○ ○ L1 L2 R1 △ ○ △","1-999-289-9633","helicopter spawn"],
+  ["Caddy","golf cart","○ L1 Left R1 L2 ✕ R1 L1 ○ ✕","1-999-465-3461","spawn"],
+  ["Comet","car","R1 ○ R2 Right L1 L2 ✕ ✕ □ R1","1-999-266-38","spawn porsche"],
+  ["Duster","plane","Right Left R1 R1 R1 Left △ △ ✕ ○ L1 L1","1-999-359-77729","crop spawn"],
+  ["Mallard","plane","○ Right L1 L2 Left R1 L1 L1 Left Left ✕ △","1-999-227-678-676","stunt spawn"],
+  ["PCJ-600","bike","R1 Right Left Right R2 Left Right □ Right L2 L1 L1","1-999-762-538","motorcycle spawn"],
+  ["Rapid GT","car","R2 R2 L1 ○ Right L1 R1 Right Left ○ R2","1-999-727-4348","spawn"],
+  ["Sanchez","dirt bike","○ ✕ L1 ○ ○ L1 ○ R1 R2 L2 L1 L1","1-999-633-7623","motorcycle spawn"],
+  ["Stretch","limo","R2 Right L2 Left Left R1 L1 ○ Right","1-999-846-39663","limousine spawn"],
+  ["Trashmaster","truck","○ R1 ○ R1 Left Left R1 L1 ○ Right","1-999-872-7433","garbage spawn"]
+ ]],
+ ["Phone number only", [
+  ["Director Mode","","dial on phone","1-999-578-25368","director"],
+  ["Black phone theme","","dial on phone","1-999-367-3767","theme"],
+  ["Dodo","seaplane","dial on phone","1-999-398-4628","spawn unlock first"],
+  ["Duke O'Death","car","dial on phone","1-999-332-84227","spawn unlock first"],
+  ["Kraken","submarine","dial on phone","1-999-282-2537","sub spawn unlock first"]
+ ]]
+];
+
+function paint(code){
+  return code.replace(/△/g,'<span class="t">△</span>')
+             .replace(/○/g,'<span class="o">○</span>')
+             .replace(/✕/g,'<span class="x">✕</span>')
+             .replace(/□/g,'<span class="s">□</span>');
+}
+var list = document.getElementById('gta-list'), html = '';
+GTA.forEach(function(sec){
+  html += '<div class="sec"><h2>'+sec[0]+'</h2><div class="grid">';
+  sec[1].forEach(function(c){
+    var key = (c[0]+' '+c[1]+' '+c[4]+' '+sec[0]).toLowerCase();
+    var phoneOnly = c[2] === 'dial on phone';
+    html += '<div class="c" data-k="'+key+'" data-copy="'+c[0]+': '+c[2]+'  ('+c[3]+')">'
+      + '<div class="n"><span>'+c[0]+(c[1]?' <span class="tag">'+c[1]+'</span>':'')+'</span>'
+      + (phoneOnly ? '' : '<span class="ph">☎'+c[3].replace('1-999-','')+'</span>')+'</div>'
+      + '<div class="code">'+(phoneOnly ? '☎ '+c[3] : paint(c[2].split(' ').join(', ')))+'</div></div>';
+  });
+  html += '</div></div>';
+});
+list.innerHTML = html;
+
+/* tabs */
+var pages = {gta:document.getElementById('page-gta'), fc:document.getElementById('page-fc')};
+var tabs  = {gta:document.getElementById('tab-gta'),  fc:document.getElementById('tab-fc')};
+var cur = 'gta';
+function show(which){
+  cur = which;
+  document.getElementById('q').value = '';
+  for (var k in pages){
+    pages[k].classList.toggle('hide', k!==which);
+    tabs[k].classList.toggle('on', k===which);
+    tabs[k].setAttribute('aria-selected', k===which);
+  }
+  filter();
+  window.scrollTo(0,0);
+}
+tabs.gta.onclick = function(){ show('gta'); };
+tabs.fc.onclick  = function(){ show('fc'); };
+
+/* instant search — narrows as you type, hides empty sections */
+var q = document.getElementById('q');
+function filter(){
+  var needle = q.value.trim().toLowerCase(), any = false;
+  var scope = pages[cur];
+  scope.querySelectorAll('[data-k]').forEach(function(el){
+    var hit = !needle || el.getAttribute('data-k').indexOf(needle) > -1
+           || el.textContent.toLowerCase().indexOf(needle) > -1;
+    el.classList.toggle('hide', !hit);
+    if (hit) any = true;
+  });
+  scope.querySelectorAll('.sec').forEach(function(sec){
+    sec.classList.toggle('hide', !sec.querySelector('.c:not(.hide)'));
+  });
+  document.getElementById(cur+'-none').classList.toggle('hide', any);
+}
+q.addEventListener('input', filter);
+
+/* tap a GTA card to copy the combo */
+var toast = document.getElementById('toast'), toastT;
+list.addEventListener('click', function(e){
+  var card = e.target.closest('.c'); if (!card) return;
+  var text = card.getAttribute('data-copy');
+  function done(){ toast.textContent = 'Copied: ' + text.split(':')[0];
+    toast.classList.add('show'); clearTimeout(toastT);
+    toastT = setTimeout(function(){ toast.classList.remove('show'); }, 1400); }
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done, done);
+  else done();
+});
+</script>
+</body>
+</html>
